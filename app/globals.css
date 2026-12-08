@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+  /* v3: exact logo colours (sampled): green #94A84C, purple #52407E */
+  --green-900: #2f3a17;
+  --green-700: #5e7524;
+  --green-500: #93b03c;
+  --green-300: #c3cf98;
+  --green-100: #f2f4e8;
+  --plum-700: #43346a;
+  --plum-600: #5a409b;
+  --plum-100: #ece9f3;
+  --teal-500: #2aa7b4;
+  --ivory: #fbfaf7;
+  --cream: #f8f4ec;
+  --ink: #1c1726;
+  --ink-60: #5f5870;
+}
+
+html { background: var(--ivory); }
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-body), var(--font-bn), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+.font-display { font-family: var(--font-display), var(--font-bn), Georgia, serif; }
+/* Bangla pages: Bangla glyphs come from Hind Siliguri (Latin keeps the brand fonts). Bangla needs more line height. */
+html[lang="bn"] body { line-height: 1.6; }
+html[lang="bn"] .font-display { line-height: 1.25; }
+/* Letter-spacing breaks Bangla conjuncts, and Hind Siliguri has no italic: switch both off on Bangla pages. */
+html[lang="bn"] [class*="tracking-"] { letter-spacing: 0 !important; }
+html[lang="bn"] .italic { font-style: normal; }
+
+.glass {
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 20px 60px -20px rgba(42, 26, 74, 0.25);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: rgba(255, 255, 255, 0.92); }
+}
+
+.blob { position: absolute; border-radius: 9999px; filter: blur(70px); will-change: transform; pointer-events: none; }
+
+.split-word { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.08em; }
+.split-word > span { display: inline-block; will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

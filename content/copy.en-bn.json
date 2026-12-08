@@ -1,0 +1,338 @@
+[
+ {
+  "id": "hero-1",
+  "section": "Hero",
+  "label": "Small line on top",
+  "en": "Uttara's first microscope dentist · Since 2015",
+  "bn": "উত্তরার প্রথম মাইক্রোস্কোপ ডেন্টিস্ট · ২০১৫ থেকে"
+ },
+ {
+  "id": "hero-2",
+  "section": "Hero",
+  "label": "Headline, line 1",
+  "en": "One smile,",
+  "bn": "একটি হাসি,"
+ },
+ {
+  "id": "hero-3",
+  "section": "Hero",
+  "label": "Headline, line 2 (italic, green)",
+  "en": "one world.",
+  "bn": "একটি পৃথিবী।"
+ },
+ {
+  "id": "hero-4",
+  "section": "Hero",
+  "label": "Sub-line",
+  "en": "Uttara's first microscope dental lounge, working toward a cavity-free Bangladesh.",
+  "bn": "উত্তরার প্রথম মাইক্রোস্কোপ ডেন্টাল লাউঞ্জ, ক্যাভিটিমুক্ত বাংলাদেশের লক্ষ্যে।"
+ },
+ {
+  "id": "hero-5",
+  "section": "Hero",
+  "label": "Main button",
+  "en": "Book a private consultation",
+  "bn": "প্রাইভেট কনসালটেশন বুক করুন"
+ },
+ {
+  "id": "hero-6",
+  "section": "Hero",
+  "label": "Second button",
+  "en": "WhatsApp us",
+  "bn": "WhatsApp-এ মেসেজ দিন"
+ },
+ {
+  "id": "doc-1",
+  "section": "Doctors",
+  "label": "Small line on top",
+  "en": "Our specialists",
+  "bn": "আমাদের বিশেষজ্ঞরা"
+ },
+ {
+  "id": "doc-2",
+  "section": "Doctors",
+  "label": "Heading",
+  "en": "Five specialists. One smile in mind: yours.",
+  "bn": "পাঁচজন বিশেষজ্ঞ। সবার লক্ষ্য একটাই: আপনার হাসি।"
+ },
+ {
+  "id": "lng-1",
+  "section": "Lounge",
+  "label": "Small line on top",
+  "en": "The lounge",
+  "bn": "দ্য লাউঞ্জ"
+ },
+ {
+  "id": "lng-2",
+  "section": "Lounge",
+  "label": "Heading",
+  "en": "Not a clinic. A lounge.",
+  "bn": "ক্লিনিক নয়, লাউঞ্জ।"
+ },
+ {
+  "id": "lng-3",
+  "section": "Lounge",
+  "label": "Sub-line",
+  "en": "Relax first. Treatment second.",
+  "bn": "আগে রিল্যাক্স, তারপর চিকিৎসা।"
+ },
+ {
+  "id": "mz-1",
+  "section": "Microscope",
+  "label": "Small line on top",
+  "en": "Microscope root canal",
+  "bn": "মাইক্রোস্কোপিক রুট ক্যানাল"
+ },
+ {
+  "id": "mz-2",
+  "section": "Microscope",
+  "label": "Heading",
+  "en": "We see what others miss. Up to 20×.",
+  "bn": "অন্যরা যা দেখে না, আমরা তা দেখি। ২০ গুণ পর্যন্ত।"
+ },
+ {
+  "id": "mz-3",
+  "section": "Microscope",
+  "label": "Zoom step 4×",
+  "en": "We save more of your tooth",
+  "bn": "দাঁতের বেশিরভাগ অংশ রক্ষা পায়"
+ },
+ {
+  "id": "mz-4",
+  "section": "Microscope",
+  "label": "Zoom step 12×",
+  "en": "No hidden canal left behind",
+  "bn": "কোনো লুকানো ক্যানাল বাদ পড়ে না"
+ },
+ {
+  "id": "mz-5",
+  "section": "Microscope",
+  "label": "Zoom step 20×",
+  "en": "So the pain doesn't come back",
+  "bn": "যাতে ব্যথা আর ফিরে না আসে"
+ },
+ {
+  "id": "mz-6",
+  "section": "Microscope",
+  "label": "Arrow label at 4× (title / line)",
+  "en": "Small opening / Only what's needed. More of your tooth stays.",
+  "bn": "ছোট্ট ওপেনিং / যতটুকু দরকার, ততটুকুই। দাঁতের বেশিরভাগ অংশ থেকে যায়।"
+ },
+ {
+  "id": "mz-7",
+  "section": "Microscope",
+  "label": "Arrow label at 12×, first",
+  "en": "Hidden canal / Often missed without a microscope. Not here.",
+  "bn": "লুকানো ক্যানাল / মাইক্রোস্কোপ ছাড়া প্রায়ই চোখ এড়িয়ে যায়। এখানে নয়।"
+ },
+ {
+  "id": "mz-8",
+  "section": "Microscope",
+  "label": "Arrow label at 12×, second",
+  "en": "Main canal / Found, cleaned and sealed. No infection left inside.",
+  "bn": "মূল ক্যানাল / খুঁজে বের করা, পরিষ্কার ও সিল করা। ভেতরে কোনো ইনফেকশন থাকে না।"
+ },
+ {
+  "id": "mz-9",
+  "section": "Microscope",
+  "label": "Arrow label at 20×",
+  "en": "Inside the canal / Clean to the tip, so the tooth stays healthy for years.",
+  "bn": "ক্যানালের ভেতরে / একদম শেষ পর্যন্ত পরিষ্কার, তাই দাঁত বহু বছর সুস্থ থাকে।"
+ },
+ {
+  "id": "mz-10",
+  "section": "Microscope",
+  "label": "Scroll hint",
+  "en": "Scroll to zoom in",
+  "bn": "জুম করতে স্ক্রল করুন"
+ },
+ {
+  "id": "dz-1",
+  "section": "Diastema",
+  "label": "Small line on top",
+  "en": "Midline diastema correction",
+  "bn": "মিডলাইন ডায়াস্টেমা কারেকশন"
+ },
+ {
+  "id": "dz-2",
+  "section": "Diastema",
+  "label": "Heading before (grey photo)",
+  "en": "Mind the gap?",
+  "bn": "সামনের দাঁতে ফাঁক?"
+ },
+ {
+  "id": "dz-3",
+  "section": "Diastema",
+  "label": "Line under it",
+  "en": "Grey is before. Colour is after. Same smile, gap closed.",
+  "bn": "ধূসর ছবি আগের, রঙিন ছবি পরের। একই হাসি, শুধু ফাঁকটা নেই।"
+ },
+ {
+  "id": "dz-4",
+  "section": "Diastema",
+  "label": "Heading after (colour photo)",
+  "en": "We close it, gently.",
+  "bn": "আমরা আলতো করে বন্ধ করি।"
+ },
+ {
+  "id": "dz-5",
+  "section": "Diastema",
+  "label": "Chip 1",
+  "en": "No braces needed",
+  "bn": "ব্রেস লাগে না"
+ },
+ {
+  "id": "dz-6",
+  "section": "Diastema",
+  "label": "Chip 2",
+  "en": "Natural shade",
+  "bn": "দাঁতের রঙের সাথে মেলানো"
+ },
+ {
+  "id": "dz-7",
+  "section": "Diastema",
+  "label": "Chip 3",
+  "en": "Painless",
+  "bn": "ব্যথাহীন"
+ },
+ {
+  "id": "dz-8",
+  "section": "Diastema",
+  "label": "Button",
+  "en": "Ask about diastema",
+  "bn": "ডায়াস্টেমা নিয়ে জানতে চাই"
+ },
+ {
+  "id": "dz-9",
+  "section": "Diastema",
+  "label": "Hint on laptop",
+  "en": "Move your mouse up & down, or scroll",
+  "bn": "মাউস ওপর-নিচ করুন, বা স্ক্রল করুন"
+ },
+ {
+  "id": "dz-10",
+  "section": "Diastema",
+  "label": "Hint on phone",
+  "en": "Drag the handle, or scroll",
+  "bn": "হ্যান্ডেলটি আঙুল দিয়ে টানুন, বা স্ক্রল করুন"
+ },
+ {
+  "id": "im-1",
+  "section": "Implant",
+  "label": "Small line on top",
+  "en": "Dental implants",
+  "bn": "ডেন্টাল ইমপ্লান্ট"
+ },
+ {
+  "id": "im-2",
+  "section": "Implant",
+  "label": "Heading",
+  "en": "Lost a tooth? Get it back, for life.",
+  "bn": "দাঁত নেই? ফিরে পান, সারাজীবনের জন্য।"
+ },
+ {
+  "id": "im-3",
+  "section": "Implant",
+  "label": "Step 1 (whole implant): name / what it is",
+  "en": "Dental implant / A permanent tooth, rooted like a natural one.",
+  "bn": "ডেন্টাল ইমপ্লান্ট / আসল দাঁতের মতোন একটি স্থায়ী দাঁত।"
+ },
+ {
+  "id": "im-4",
+  "section": "Implant",
+  "label": "Crown: name / what it is",
+  "en": "Crown / The visible tooth you bite and smile with.",
+  "bn": "ক্রাউন / যে অংশটা দেখা যায়, যা দিয়ে কামড়ান ও হাসেন।"
+ },
+ {
+  "id": "im-5",
+  "section": "Implant",
+  "label": "Crown: arrow label (benefit)",
+  "en": "Looks and bites like a natural tooth. Colour-matched to yours.",
+  "bn": "দেখতে ও কামড়ে আসল দাঁতের মতো। রং মেলানো আপনার দাঁতের সাথে।"
+ },
+ {
+  "id": "im-6",
+  "section": "Implant",
+  "label": "Abutment: name / what it is",
+  "en": "Abutment that Connects the crown to the implant.",
+  "bn": "অ্যাবাটমেন্ট যা ক্রাউন আর ইমপ্লান্টকে জোড়া দেয়।"
+ },
+ {
+  "id": "im-7",
+  "section": "Implant",
+  "label": "Abutment: arrow label (benefit)",
+  "en": "The strong link. Keeps the crown steady when you chew.",
+  "bn": "মজবুত সংযোগ। চিবানোর সময় ক্রাউন স্থির রাখে।"
+ },
+ {
+  "id": "im-8",
+  "section": "Implant",
+  "label": "Titanium fixture (screw): name / what it is",
+  "en": "Titanium fixture / A titanium screw placed in the jawbone.",
+  "bn": "টাইটানিয়াম ফিক্সচার / চোয়ালের হাড়ে বসানো টাইটানিয়াম স্ক্রু।"
+ },
+ {
+  "id": "im-9",
+  "section": "Implant",
+  "label": "Titanium fixture: arrow label (benefit)",
+  "en": "Acts like a root. Bonds with your jaw and protects the bone.",
+  "bn": "শিকড়ের মতো কাজ করে। চোয়ালের সাথে জুড়ে গিয়ে হাড় রক্ষা করে।"
+ },
+ {
+  "id": "im-10",
+  "section": "Implant",
+  "label": "Button",
+  "en": "Ask about implants",
+  "bn": "ইমপ্লান্ট নিয়ে জানতে চাই"
+ },
+ {
+  "id": "im-11",
+  "section": "Implant",
+  "label": "Scroll hint",
+  "en": "Scroll to look inside",
+  "bn": "ভেতরটা দেখতে স্ক্রল করুন"
+ },
+ {
+  "id": "why-1",
+  "section": "Why One Smile",
+  "label": "Small line on top",
+  "en": "Why One Smile",
+  "bn": "কেন ওয়ান স্মাইল"
+ },
+ {
+  "id": "why-2",
+  "section": "Why One Smile",
+  "label": "Heading",
+  "en": "Why Uttara chooses One Smile.",
+  "bn": "উত্তরা কেন ওয়ান স্মাইল বেছে নেয়।"
+ },
+ {
+  "id": "ct-1",
+  "section": "Contact",
+  "label": "Small line on top",
+  "en": "Visit the lounge",
+  "bn": "লাউঞ্জে আসুন"
+ },
+ {
+  "id": "ct-2",
+  "section": "Contact",
+  "label": "Heading",
+  "en": "Come see the lounge.",
+  "bn": "একবার এসে লাউঞ্জটা দেখে যান।"
+ },
+ {
+  "id": "ct-3",
+  "section": "Contact",
+  "label": "Main button",
+  "en": "Call 01710-077399",
+  "bn": "কল করুন ০১৭১০-০৭৭৩৯৯"
+ },
+ {
+  "id": "ft-1",
+  "section": "Footer",
+  "label": "Slogan (big line)",
+  "en": "One smile, one world. Cavity free Bangladesh.",
+  "bn": "একটি হাসি, একটি পৃথিবী। ক্যাভিটিমুক্ত বাংলাদেশ।"
+ }
+]
