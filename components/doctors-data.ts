@@ -5,6 +5,7 @@ export const DOCTORS = [
   { name: "Dr. Dil Afroz Diba", initials: "DD", role: "Conservative & Orthodontics", creds: "BDS (DU), PGT (Conservative, OMFS, Ortho)" },
   { name: "Dr. Muzahida Momotaj Naher Mumu", initials: "MM", role: "Endodontics & Oral Surgery", creds: "BDS (DU), PGT (Endo, BSMMU), PGT (OMFS)" },
   { name: "Dr. Momenin Shahria", initials: "MS", role: "General Dentistry", creds: "BDS (SDC)" },
+  { name: "Dr. Susmita Bhowmik", initials: "SB", role: "Endodontics & Aesthetic Dentistry", creds: "BDS, PGT, Special Training on Endodontics & Aesthetic Dentistry" },
 ];
 
 export const docSlug = (n: string) => n.replace(/^Dr\.\s*/, "").toLowerCase().replace(/[^a-z]+/g, "-").replace(/(^-|-$)/g, "");

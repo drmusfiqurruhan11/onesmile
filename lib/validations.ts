@@ -52,6 +52,13 @@ export const ServiceSchema = z.object({
 });
 
 // Doctor Schema
+export const DoctorTrainingItemSchema = z.object({
+  title_en: z.string().min(1),
+  title_bn: z.string().optional().default(""),
+  place_en: z.string().min(1),
+  place_bn: z.string().optional().default(""),
+});
+
 export const DoctorSchema = z.object({
   id: z.string().uuid().optional(),
   slug: z.string().min(2).max(100).regex(/^[a-z0-9-]+$/),
@@ -63,6 +70,15 @@ export const DoctorSchema = z.object({
   bio_en: z.string().optional().default(""),
   bio_bn: z.string().optional().default(""),
   photo_url: z.string().optional().default(""),
+  modal_photo_url: z.string().optional().default(""),
+  story_eyebrow_en: z.string().optional().default(""),
+  story_eyebrow_bn: z.string().optional().default(""),
+  story_heading_en: z.string().optional().default(""),
+  story_heading_bn: z.string().optional().default(""),
+  story_body_en: z.string().optional().default(""),
+  story_body_bn: z.string().optional().default(""),
+  story_photo_url: z.string().optional().default(""),
+  story_training: z.array(DoctorTrainingItemSchema).optional().default([]),
   is_lead: z.boolean().default(false),
   order_index: z.number().int().default(0),
   is_active: z.boolean().default(true),

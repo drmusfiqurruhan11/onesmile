@@ -33,7 +33,7 @@ interface DashboardStats {
 export default function AdminDashboardPage() {
   const [stats, setStats] = useState<DashboardStats>({
     services: 10,
-    doctors: 5,
+    doctors: 6,
     reviews: 15,
     videos: 8,
     gallery: 6,
@@ -68,7 +68,7 @@ export default function AdminDashboardPage() {
 
       setStats({
         services: services.services?.length || 10,
-        doctors: doctors.doctors?.length || 5,
+        doctors: doctors.doctors?.length || 6,
         reviews: reviews.reviews?.length || 15,
         videos: videos.videos?.length || 8,
         gallery: gallery.gallery?.length || 6,

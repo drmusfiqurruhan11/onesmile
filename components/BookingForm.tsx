@@ -40,8 +40,9 @@ const T = {
 const field = "mt-2 w-full rounded-2xl border border-[var(--ink)]/15 bg-white px-4 py-3 text-[var(--ink)] outline-none focus:border-[var(--green-500)] focus:ring-2 focus:ring-[var(--green-500)]/30";
 const label = "text-sm font-semibold text-[var(--ink)]";
 
-export default function BookingForm({ lang }: { lang: Lang }) {
+export default function BookingForm({ lang, doctors }: { lang: Lang; doctors?: { name: string }[] }) {
   const t = T[lang];
+  const doctorOptions = doctors && doctors.length > 0 ? doctors : DOCTORS;
   const services = SERVICES.map((s) => localService(s, lang).name);
   const [f, setF] = useState({ treatment: "", notes: "", name: "", phone: "", day: "", time: "", doctor: "" });
   const [err, setErr] = useState("");
@@ -136,7 +137,7 @@ export default function BookingForm({ lang }: { lang: Lang }) {
           <label className="md:col-span-2"><span className={label}>{t.doctor}</span>
             <select value={f.doctor} onChange={set("doctor")} className={field}>
               <option value="">{t.any}</option>
-              {DOCTORS.map((d) => <option key={d.name} value={d.name}>{d.name}</option>)}
+              {doctorOptions.map((d) => <option key={d.name} value={d.name}>{d.name}</option>)}
             </select>
           </label>
           {err && <p role="alert" className="text-sm font-semibold text-[var(--plum-600)] md:col-span-2">{err}</p>}

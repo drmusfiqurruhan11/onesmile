@@ -18,12 +18,9 @@ export async function middleware(req: NextRequest) {
     const token = req.cookies.get(SESSION_COOKIE_NAME)?.value;
     const session = await verifySessionToken(token);
 
-    // If on /admin/login
+    // Allow /admin/login to render even when a session cookie exists so the client
+    // can display the 2-second dashboard skeleton transition before entering /admin.
     if (pathname === "/admin/login") {
-      // If already logged in, redirect straight to /admin
-      if (session) {
-        return NextResponse.redirect(new URL("/admin", req.url));
-      }
       return res;
     }
 

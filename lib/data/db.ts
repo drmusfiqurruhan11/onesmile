@@ -60,6 +60,13 @@ export interface DbService {
   is_active: boolean;
 }
 
+export interface DoctorTrainingItem {
+  title_en: string;
+  title_bn?: string;
+  place_en: string;
+  place_bn?: string;
+}
+
 export interface DbDoctor {
   id?: string;
   slug: string;
@@ -71,9 +78,106 @@ export interface DbDoctor {
   bio_en?: string;
   bio_bn?: string;
   photo_url?: string;
+  modal_photo_url?: string;
+  story_eyebrow_en?: string;
+  story_eyebrow_bn?: string;
+  story_heading_en?: string;
+  story_heading_bn?: string;
+  story_body_en?: string;
+  story_body_bn?: string;
+  story_photo_url?: string;
+  story_training?: DoctorTrainingItem[];
   is_lead: boolean;
   order_index: number;
   is_active: boolean;
+}
+
+const DOC_META_RE = /\s*<!--ONS_DOC_META:([\s\S]*?)-->\s*$/;
+
+interface DoctorExtraMeta {
+  modal_photo_url?: string;
+  story_eyebrow_en?: string;
+  story_eyebrow_bn?: string;
+  story_heading_en?: string;
+  story_heading_bn?: string;
+  story_body_en?: string;
+  story_body_bn?: string;
+  story_photo_url?: string;
+  story_training?: DoctorTrainingItem[];
+}
+
+function decodeDoctorRow(row: any): DbDoctor {
+  const rawBioEn = typeof row?.bio_en === "string" ? row.bio_en : "";
+  let cleanBioEn = rawBioEn;
+  let meta: DoctorExtraMeta = {};
+
+  const match = rawBioEn.match(DOC_META_RE);
+  if (match?.[1]) {
+    cleanBioEn = rawBioEn.replace(DOC_META_RE, "").trimEnd();
+    try {
+      const parsed = JSON.parse(match[1]);
+      if (parsed && typeof parsed === "object") meta = parsed;
+    } catch {
+      // Ignore malformed metadata marker and keep bio text intact
+    }
+  }
+
+  return {
+    ...row,
+    bio_en: cleanBioEn,
+    bio_bn: typeof row?.bio_bn === "string" ? row.bio_bn : "",
+    photo_url: row?.photo_url || "",
+    modal_photo_url: row?.modal_photo_url || meta.modal_photo_url || "",
+    story_eyebrow_en: row?.story_eyebrow_en || meta.story_eyebrow_en || "",
+    story_eyebrow_bn: row?.story_eyebrow_bn || meta.story_eyebrow_bn || "",
+    story_heading_en: row?.story_heading_en || meta.story_heading_en || "",
+    story_heading_bn: row?.story_heading_bn || meta.story_heading_bn || "",
+    story_body_en: row?.story_body_en || meta.story_body_en || "",
+    story_body_bn: row?.story_body_bn || meta.story_body_bn || "",
+    story_photo_url: row?.story_photo_url || meta.story_photo_url || "",
+    story_training: Array.isArray(row?.story_training)
+      ? row.story_training
+      : Array.isArray(meta.story_training)
+        ? meta.story_training
+        : [],
+  };
+}
+
+function encodeDoctorPayload(doctor: DbDoctor) {
+  const cleanBioEn = (doctor.bio_en || "").replace(DOC_META_RE, "").trimEnd();
+  const meta: DoctorExtraMeta = {};
+
+  if (doctor.modal_photo_url?.trim()) meta.modal_photo_url = doctor.modal_photo_url.trim();
+  if (doctor.story_eyebrow_en?.trim()) meta.story_eyebrow_en = doctor.story_eyebrow_en.trim();
+  if (doctor.story_eyebrow_bn?.trim()) meta.story_eyebrow_bn = doctor.story_eyebrow_bn.trim();
+  if (doctor.story_heading_en?.trim()) meta.story_heading_en = doctor.story_heading_en.trim();
+  if (doctor.story_heading_bn?.trim()) meta.story_heading_bn = doctor.story_heading_bn.trim();
+  if (doctor.story_body_en?.trim()) meta.story_body_en = doctor.story_body_en.trim();
+  if (doctor.story_body_bn?.trim()) meta.story_body_bn = doctor.story_body_bn.trim();
+  if (doctor.story_photo_url?.trim()) meta.story_photo_url = doctor.story_photo_url.trim();
+  if (doctor.story_training && doctor.story_training.length > 0) {
+    meta.story_training = doctor.story_training.filter((t) => t.title_en.trim() && t.place_en.trim());
+  }
+
+  const hasMeta = Object.keys(meta).length > 0;
+  const encodedBioEn = hasMeta
+    ? `${cleanBioEn}${cleanBioEn ? "\n\n" : ""}<!--ONS_DOC_META:${JSON.stringify(meta)}-->`
+    : cleanBioEn;
+
+  return {
+    slug: doctor.slug,
+    name: doctor.name,
+    initials: doctor.initials,
+    role_en: doctor.role_en,
+    role_bn: doctor.role_bn,
+    creds: doctor.creds,
+    bio_en: encodedBioEn,
+    bio_bn: doctor.bio_bn || "",
+    photo_url: doctor.photo_url || "",
+    is_lead: Boolean(doctor.is_lead),
+    order_index: doctor.order_index ?? 0,
+    is_active: doctor.is_active !== false,
+  };
 }
 
 export interface DbReview {
@@ -365,22 +469,23 @@ export async function getDbDoctors(includeInactive = false): Promise<DbDoctor[]>
         }
         const { data, error } = await q;
         if (!error && data && data.length > 0) {
-          return data;
+          return data.map(decodeDoctorRow);
         }
       }
     } catch (e) {
       console.warn("Supabase fetch doctors failed, falling back to memory:", e);
     }
   }
-  return includeInactive ? memoryDoctors : memoryDoctors.filter((d) => d.is_active);
+  const list = includeInactive ? memoryDoctors : memoryDoctors.filter((d) => d.is_active);
+  return list.map(decodeDoctorRow);
 }
 
 export async function saveDbDoctor(doctor: DbDoctor): Promise<DbDoctor> {
   const existingIdx = memoryDoctors.findIndex((d) => d.id === doctor.id || d.slug === doctor.slug);
-  const nowDoctor: DbDoctor = {
+  const nowDoctor: DbDoctor = decodeDoctorRow({
     ...doctor,
     id: doctor.id || (existingIdx >= 0 ? memoryDoctors[existingIdx].id : `doc-${Date.now()}`),
-  };
+  });
 
   if (existingIdx >= 0) {
     memoryDoctors[existingIdx] = nowDoctor;
@@ -391,15 +496,15 @@ export async function saveDbDoctor(doctor: DbDoctor): Promise<DbDoctor> {
   if (isSupabaseConfigured()) {
     const supabase = getSupabaseAdminClient();
     if (supabase) {
-      const { id, ...rest } = doctor;
-      const payload = isUuid(id) ? { id, ...rest } : rest;
+      const dbFields = encodeDoctorPayload(nowDoctor);
+      const payload = isUuid(doctor.id) ? { id: doctor.id, ...dbFields } : dbFields;
       const { data, error } = await supabase
         .from("doctors")
         .upsert(payload, { onConflict: "slug" })
         .select()
         .single();
       if (error) throw new Error(error.message);
-      if (data) return data;
+      if (data) return decodeDoctorRow(data);
     }
   }
   return nowDoctor;

@@ -7,7 +7,7 @@ const en = {
   wa: (topic?: string) => `Hello One Smile, I would like to book an appointment${topic ? ` for ${topic}` : ""}.`,
   hero: { eyebrow: "UTTARA'S FIRST MICROSCOPE DENTIST · SINCE 2015", l1a: "One", l1b: "smile,", l2: "one world.", sub: "Uttara's first microscope dental lounge, working toward a cavity-free Bangladesh.", cta: "Book a private consultation", call: "Call" },
   stamp: "SINCE 2015 · UTTARA'S FIRST MICROSCOPE DENTIST ·",
-  doctors: { eyebrow: "OUR SPECIALISTS", h: "Five specialists. One smile in mind: yours.", all: "Meet all our doctors →", lead: "Lead · Microscope specialist", prev: "Previous", next: "Next" },
+  doctors: { eyebrow: "OUR SPECIALISTS", h: "Six specialists. One smile in mind: yours.", all: "Meet all our doctors →", lead: "Lead · Microscope specialist", prev: "Previous", next: "Next" },
   lounge: { eyebrow: "THE LOUNGE", h: "Not a clinic. A lounge.", sub: "Relax first. Treatment second.", gallery: "See the gallery →", spaces: ["Reception lounge", "Microscope suite", "Treatment room", "Sterilisation zone", "Consultation room"], photo: "photo" },
   micro: {
     eyebrow: "MICROSCOPE ROOT CANAL", h1: "We see what others miss.", h2: "Up to 20×.", more: "About microscope root canal →", hintD: "Scroll to zoom in", hintM: "Scroll to zoom",
@@ -25,7 +25,7 @@ const en = {
     ] },
   reviews: { eyebrow: "PATIENT STORIES", h: "Calm visits. Real results.", more: "Read more patient stories", google: (n: number) => `See all ${n} on Google`, count: (n: number) => `${n} Google reviews`, view: "View on Google →", aria: (n: string) => `Read ${n}'s review on Google`, intro: "Real reviews from our Google page, copied word for word.", allGoogle: (n: number) => `See all ${n} reviews on Google` },
   diastema: { eyebrow: "MIDLINE DIASTEMA CORRECTION", before: "Mind the gap?", beforeSub: "Grey is before. Colour is after. Same smile, gap closed.", after: "We close it, gently.", chips: ["No braces needed", "Natural shade", "Painless"], cta: "Ask about diastema", topic: "diastema correction", more: "Learn more →", hintD: "Move your mouse up & down, or scroll", hintM: "Drag the handle, or scroll", drag: "Drag to compare before and after" },
-  why: { eyebrow: "WHY ONE SMILE", h: "Why Uttara chooses One Smile.", cta: "Book a private consultation", points: [["Since 2015", "Uttara's first microscope dentistry"], ["5", "Specialists under one roof"], ["20×", "Magnification for precise treatment"], ["1:1", "Private, unhurried consultations"]] },
+  why: { eyebrow: "WHY ONE SMILE", h: "Why Uttara chooses One Smile.", cta: "Book a private consultation", points: [["Since 2015", "Uttara's first microscope dentistry"], ["6", "Specialists under one roof"], ["20×", "Magnification for precise treatment"], ["1:1", "Private, unhurried consultations"]] },
   implant: { eyebrow: "DENTAL IMPLANTS", h: "Lost a tooth? Get it back, for life.", cta: "Ask about implants", topic: "dental implants", more: "Learn more →", hint: "Scroll to look inside",
     shots: [["Dental implant", "A permanent tooth, rooted like a natural one.", ""], ["Crown", "The visible tooth you bite and smile with.", "Looks and bites like a natural tooth. Colour-matched to yours."], ["Abutment", "The abutment connects the crown to the implant.", "The strong link. Keeps the crown steady when you chew."], ["Titanium fixture", "A titanium screw placed in the jawbone.", "Acts like a root. Bonds with your jaw and protects the bone."]] },
   reels: { eyebrow: "WATCH US AT WORK", h: "Straight from the chair.", sub: "Our most-watched videos, with Dr. Ruhan and the team.", all: (n: number) => `Watch all ${n} videos`, follow: "Follow on Facebook", views: (v: string) => `${v} views on Facebook`, title: "One Smile Dental Lounge reel on Facebook" },
@@ -52,7 +52,7 @@ const bn: Copy = {
   wa: (topic?: string) => `হ্যালো One Smile, আমি${topic ? ` ${topic}-এর জন্য` : ""} একটি অ্যাপয়েন্টমেন্ট নিতে চাই।`,
   hero: { eyebrow: "উত্তরার প্রথম মাইক্রোস্কোপ ডেন্টিস্ট · ২০১৫ থেকে", l1a: "একটি", l1b: "হাসি,", l2: "একটি পৃথিবী।", sub: "উত্তরার প্রথম মাইক্রোস্কোপ ডেন্টাল লাউঞ্জ, ক্যাভিটিমুক্ত বাংলাদেশের লক্ষ্যে।", cta: "প্রাইভেট কনসালটেশন বুক করুন", call: "কল করুন" },
   stamp: "২০১৫ থেকে · উত্তরার প্রথম মাইক্রোস্কোপ ডেন্টিস্ট ·",
-  doctors: { eyebrow: "আমাদের বিশেষজ্ঞরা", h: "পাঁচজন বিশেষজ্ঞ। সবার লক্ষ্য একটাই: আপনার হাসি।", all: "সব ডাক্তারকে দেখুন →", lead: "প্রধান · মাইক্রোস্কোপ বিশেষজ্ঞ", prev: "আগের", next: "পরের" },
+  doctors: { eyebrow: "আমাদের বিশেষজ্ঞরা", h: "ছয়জন বিশেষজ্ঞ। সবার লক্ষ্য একটাই: আপনার হাসি।", all: "সব ডাক্তারকে দেখুন →", lead: "প্রধান · মাইক্রোস্কোপ বিশেষজ্ঞ", prev: "আগের", next: "পরের" },
   lounge: { eyebrow: "দ্য লাউঞ্জ", h: "ক্লিনিক নয়, লাউঞ্জ।", sub: "আগে রিল্যাক্স, তারপর চিকিৎসা।", gallery: "গ্যালারি দেখুন →", spaces: ["রিসেপশন লাউঞ্জ", "মাইক্রোস্কোপ স্যুট", "ট্রিটমেন্ট রুম", "জীবাণুমুক্তকরণ জোন", "কনসালটেশন রুম"], photo: "ছবি" },
   micro: {
     eyebrow: "মাইক্রোস্কোপিক রুট ক্যানাল", h1: "অন্যরা যা দেখে না, আমরা তা দেখি।", h2: "২০ গুণ পর্যন্ত।", more: "মাইক্রোস্কোপিক রুট ক্যানাল সম্পর্কে →", hintD: "জুম করতে স্ক্রল করুন", hintM: "জুম করতে স্ক্রল করুন",
@@ -70,7 +70,7 @@ const bn: Copy = {
     ] },
   reviews: { eyebrow: "রোগীদের অভিজ্ঞতা", h: "নিশ্চিন্ত চিকিৎসা। আসল ফলাফল।", more: "আরও রিভিউ পড়ুন", google: (n) => `Google-এ সব ${toBn(n)}টি রিভিউ দেখুন`, count: (n) => `${toBn(n)}টি Google রিভিউ`, view: "Google-এ দেখুন →", aria: (n) => `Google-এ ${n}-এর রিভিউ পড়ুন`, intro: "আমাদের Google পেজের আসল রিভিউ, হুবহু রোগীদের নিজের ভাষায়।", allGoogle: (n) => `Google-এ সব ${toBn(n)}টি রিভিউ দেখুন` },
   diastema: { eyebrow: "মিডলাইন ডায়াস্টেমা কারেকশন", before: "সামনের দাঁতে ফাঁক?", beforeSub: "ধূসর ছবি আগের, রঙিন ছবি পরের। একই হাসি, শুধু ফাঁকটা নেই।", after: "আমরা আলতো করে বন্ধ করি।", chips: ["ব্রেস লাগে না", "দাঁতের রঙের সাথে মেলানো", "ব্যথাহীন"], cta: "ডায়াস্টেমা নিয়ে জানতে চাই", topic: "ডায়াস্টেমা কারেকশন", more: "আরও জানুন →", hintD: "মাউস ওপর-নিচ করুন, বা স্ক্রল করুন", hintM: "হ্যান্ডেলটি আঙুল দিয়ে টানুন, বা স্ক্রল করুন", drag: "আগে-পরে তুলনা করতে টানুন" },
-  why: { eyebrow: "কেন ওয়ান স্মাইল", h: "উত্তরা কেন ওয়ান স্মাইল বেছে নেয়।", cta: "প্রাইভেট কনসালটেশন বুক করুন", points: [["২০১৫ থেকে", "উত্তরার প্রথম মাইক্রোস্কোপ ডেন্টিস্ট্রি"], ["৫", "এক ছাদের নিচে বিশেষজ্ঞ"], ["২০×", "নিখুঁত চিকিৎসার জন্য বিবর্ধন"], ["১:১", "প্রাইভেট, তাড়াহুড়োহীন কনসালটেশন"]] },
+  why: { eyebrow: "কেন ওয়ান স্মাইল", h: "উত্তরা কেন ওয়ান স্মাইল বেছে নেয়।", cta: "প্রাইভেট কনসালটেশন বুক করুন", points: [["২০১৫ থেকে", "উত্তরার প্রথম মাইক্রোস্কোপ ডেন্টিস্ট্রি"], ["৬", "এক ছাদের নিচে বিশেষজ্ঞ"], ["২০×", "নিখুঁত চিকিৎসার জন্য বিবর্ধন"], ["১:১", "প্রাইভেট, তাড়াহুড়োহীন কনসালটেশন"]] },
   implant: { eyebrow: "ডেন্টাল ইমপ্লান্ট", h: "দাঁত নেই? ফিরে পান, সারাজীবনের জন্য।", cta: "ইমপ্লান্ট নিয়ে জানতে চাই", topic: "ডেন্টাল ইমপ্লান্ট", more: "আরও জানুন →", hint: "ভেতরটা দেখতে স্ক্রল করুন",
     shots: [["ডেন্টাল ইমপ্লান্ট", "আসল দাঁতের মতোন একটি স্থায়ী দাঁত।", ""], ["ক্রাউন", "যে অংশটা দেখা যায়, যা দিয়ে কামড়ান ও হাসেন।", "দেখতে ও কামড়ে আসল দাঁতের মতো। রং মেলানো আপনার দাঁতের সাথে।"], ["অ্যাবাটমেন্ট", "ক্রাউন আর ইমপ্লান্টকে জোড়া দেয়।", "মজবুত সংযোগ। চিবানোর সময় ক্রাউন স্থির রাখে।"], ["টাইটানিয়াম ফিক্সচার", "চোয়ালের হাড়ে বসানো টাইটানিয়াম স্ক্রু।", "শিকড়ের মতো কাজ করে। চোয়ালের সাথে জুড়ে গিয়ে হাড় রক্ষা করে।"]] },
   reels: { eyebrow: "আমাদের কাজ দেখুন", h: "সরাসরি চেম্বার থেকে।", sub: "আমাদের সবচেয়ে বেশি দেখা ভিডিও, ডা. রুহান ও টিমের সাথে।", all: (n) => `সব ${toBn(n)}টি ভিডিও দেখুন`, follow: "Facebook-এ ফলো করুন", views: (v) => `Facebook-এ ${v} বার দেখা হয়েছে`, title: "Facebook-এ ওয়ান স্মাইল ডেন্টাল লাউঞ্জের রিল" },
@@ -122,4 +122,4 @@ export const SERVICES_BN: Record<string, { name: string; short: string; intro: s
 };
 
 // Bangla roles for doctors (names and degrees stay as they are).
-export const DOCTOR_ROLES_BN = ["প্রধান ডেন্টিস্ট · মাইক্রোস্কোপিক এন্ডোডন্টিক্স", "ইমপ্লান্ট ও শিশু দন্ত চিকিৎসা", "কনজারভেটিভ ও অর্থোডন্টিক্স", "এন্ডোডন্টিক্স ও ওরাল সার্জারি", "জেনারেল ডেন্টিস্ট্রি"];
+export const DOCTOR_ROLES_BN = ["প্রধান ডেন্টিস্ট · মাইক্রোস্কোপিক এন্ডোডন্টিক্স", "ইমপ্লান্ট ও শিশু দন্ত চিকিৎসা", "কনজারভেটিভ ও অর্থোডন্টিক্স", "এন্ডোডন্টিক্স ও ওরাল সার্জারি", "জেনারেল ডেন্টিস্ট্রি", "এন্ডোডন্টিক্স ও এস্থেটিক ডেন্টিস্ট্রি"];

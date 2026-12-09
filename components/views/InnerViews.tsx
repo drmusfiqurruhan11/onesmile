@@ -6,6 +6,8 @@ import { REELS } from "@/lib/reels";
 import { lp, type Lang } from "@/lib/i18n";
 import { DOCTOR_ROLES_BN, toBn, tr } from "@/lib/copy";
 import { DOCTORS, docSlug } from "@/components/doctors-data";
+import DoctorsDirectory from "@/components/DoctorsDirectory";
+import type { DbDoctor } from "@/lib/data/db";
 import { BookBand, PageHero } from "@/components/PageParts";
 import { RatingBadge, ReviewCard } from "@/components/Extras";
 import { ReelCard } from "@/components/Reels";
@@ -132,31 +134,97 @@ export function ServiceView({ slug, lang }: { slug: string; lang: Lang }) {
   );
 }
 
-export function StoryView({ lang }: { lang: Lang }) {
+export function StoryView({ lang, doctor }: { lang: Lang; doctor?: DbDoctor }) {
   const t = tr(lang).story;
+
+  const eyebrow =
+    (lang === "bn"
+      ? doctor?.story_eyebrow_bn?.trim() || doctor?.story_eyebrow_en?.trim()
+      : doctor?.story_eyebrow_en?.trim() || doctor?.story_eyebrow_bn?.trim()) || t.e2;
+
+  const heading =
+    (lang === "bn"
+      ? doctor?.story_heading_bn?.trim() || doctor?.story_heading_en?.trim()
+      : doctor?.story_heading_en?.trim() || doctor?.story_heading_bn?.trim()) || t.h2;
+
+  const storyBody =
+    lang === "bn"
+      ? doctor?.story_body_bn?.trim() || doctor?.story_body_en?.trim() || ""
+      : doctor?.story_body_en?.trim() || doctor?.story_body_bn?.trim() || "";
+
+  const storyPhoto =
+    doctor?.story_photo_url?.trim() ||
+    doctor?.modal_photo_url?.trim() ||
+    doctor?.photo_url?.trim() ||
+    "";
+
+  const doctorName =
+    doctor?.name && !(lang === "bn" && doctor.name === "Dr. Md. Musfiqur Ruhan")
+      ? doctor.name
+      : lang === "bn"
+        ? "ডা. মো. মুশফিকুর রুহান"
+        : "Dr. Md. Musfiqur Ruhan";
+
+  const creds = doctor?.creds?.trim() || "BDS (SDC) · FICD (USA) · PGT (Japan) · PGT (OMFS)";
+
+  const bio =
+    (lang === "bn"
+      ? doctor?.bio_bn?.trim() || doctor?.bio_en?.trim()
+      : doctor?.bio_en?.trim() || doctor?.bio_bn?.trim()) || t.bio;
+
+  const trainingItems: string[][] =
+    doctor?.story_training && doctor.story_training.length > 0
+      ? doctor.story_training.map((item) => [
+          (lang === "bn" ? item.title_bn?.trim() || item.title_en : item.title_en) || "",
+          (lang === "bn" ? item.place_bn?.trim() || item.place_en : item.place_en) || "",
+        ])
+      : t.training;
+
   return (
     <main>
       <PageHero eyebrow={t.eyebrow} title={t.h} intro={t.intro} crumbs={[home(lang), { label: t.crumb }]} />
       <section className="bg-white px-4 py-16 md:px-8 md:py-24">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2 lg:items-start">
-          <div>
-            <p className="text-xs font-semibold tracking-[0.25em] text-[var(--green-700)]">{t.e2}</p>
-            <h2 className="font-display mt-3 text-3xl text-[var(--ink)] md:text-4xl">{t.h2}</h2>
-            {/* PLACEHOLDER: real founding story from Dr. Ruhan. Do not invent. */}
-            <div className="mt-6 rounded-2xl border-2 border-dashed border-[var(--green-500)]/50 p-5 text-[var(--ink-60)]">{t.placeholder}</div>
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
+          {/* Left Side: Full-height Chamber / Equipment Portrait */}
+          <div className="relative aspect-[4/5] w-full max-h-[640px] overflow-hidden rounded-[2rem] bg-[var(--green-100)] shadow-sm">
+            {storyPhoto ? (
+              <img
+                src={storyPhoto}
+                alt={doctorName}
+                className="absolute inset-0 h-full w-full object-cover object-top"
+              />
+            ) : (
+              <div className="grid h-full w-full place-items-center p-8 text-center text-sm text-[var(--ink-60)]">
+                {t.photo}
+              </div>
+            )}
           </div>
-          <div className="grid aspect-[4/5] place-items-center rounded-[2rem] bg-[var(--green-100)] text-sm text-[var(--ink-60)]">{t.photo}</div>
+
+          {/* Right Side: Founding Story & About Dr. Ruhan */}
+          <div className="flex flex-col justify-center py-2">
+            <p className="text-xs font-semibold tracking-[0.25em] text-[var(--green-700)]">{eyebrow}</p>
+            <h2 className="font-display mt-3 text-3xl text-[var(--ink)] md:text-4xl">{heading}</h2>
+            {storyBody ? (
+              <div className="mt-6 space-y-4 whitespace-pre-line text-base leading-relaxed text-[var(--ink)]/85 md:text-[17px]">
+                {storyBody}
+              </div>
+            ) : (
+              <div className="mt-6 rounded-2xl border-2 border-dashed border-[var(--green-500)]/50 p-5 text-[var(--ink-60)]">
+                {t.placeholder}
+              </div>
+            )}
+          </div>
         </div>
       </section>
       <section className="bg-[var(--cream)] px-4 py-16 md:px-8 md:py-24">
         <div className="mx-auto max-w-7xl">
           <p className="text-xs font-semibold tracking-[0.25em] text-[var(--green-700)]">{t.e3}</p>
-          <h2 className="font-display mt-3 text-3xl text-[var(--ink)] md:text-4xl">{lang === "bn" ? "ডা. মো. মুশফিকুর রুহান" : "Dr. Md. Musfiqur Ruhan"}</h2>
-          <p className="mt-2 text-[var(--ink-60)]" lang="en">BDS (SDC) · FICD (USA) · PGT (Japan) · PGT (OMFS)</p>
-          <p className="mt-4 max-w-2xl text-[var(--ink-60)]">{t.bio}</p>
+          <h2 className="font-display mt-3 text-3xl text-[var(--ink)] md:text-4xl">{doctorName}</h2>
+          <p className="mt-2 text-[var(--ink-60)]" lang="en">{creds}</p>
+          <p className="mt-4 max-w-2xl whitespace-pre-line text-[var(--ink-60)]">{bio}</p>
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {t.training.map(([a, b]) => (
-              <li key={a} className="rounded-3xl bg-white p-6">
+            {trainingItems.map(([a, b], idx) => (
+              <li key={`${a}-${idx}`} className="rounded-3xl bg-white p-6">
                 <p className="font-semibold text-[var(--ink)]">{a}</p>
                 <p className="mt-1 text-sm text-[var(--green-700)]">{b}</p>
               </li>
@@ -176,24 +244,7 @@ export function DoctorsView({ lang, doctors }: { lang: Lang; doctors?: any[] }) 
     <main>
       <PageHero eyebrow={t.docPage.eyebrow} title={t.doctors.h} crumbs={[home(lang), { label: t.docPage.crumb }]} />
       <section className="bg-white px-4 py-16 md:px-8 md:py-24">
-        <ul className="mx-auto grid max-w-7xl gap-6 md:grid-cols-2">
-          {list.map((d, i) => {
-            const role = lang === "bn" ? (d.role_bn || DOCTOR_ROLES_BN[i] || d.role) : (d.role_en || d.role);
-            return (
-              <li key={d.name} id={docSlug(d.name)} className="flex scroll-mt-28 gap-5 rounded-3xl bg-[var(--cream)] p-6 md:p-8">
-                <div className="grid size-20 shrink-0 place-items-center rounded-full bg-[var(--green-100)] text-xl font-semibold text-[var(--plum-700)] md:size-24 overflow-hidden">
-                  {d.photo_url ? <img src={d.photo_url} alt={d.name} className="size-full object-cover" /> : d.initials}
-                </div>
-                <div>
-                  <h2 className="text-xl font-semibold text-[var(--ink)]">{d.name}</h2>
-                  <p className="text-sm font-medium text-[var(--green-700)]">{role}</p>
-                  <p className="mt-2 text-sm text-[var(--ink-60)]" lang="en">{d.creds}</p>
-                  {(d.is_lead || d.lead) && <Link href={lp(lang, "/our-story")} className="mt-4 inline-block text-sm font-semibold text-[var(--ink)] underline-offset-4 hover:underline">{t.docPage.journey}</Link>}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+        <DoctorsDirectory lang={lang} doctors={list} />
       </section>
       <BookBand lang={lang} />
     </main>
@@ -301,9 +352,11 @@ export function ReviewsView({
 export function ContactView({
   lang,
   settings,
+  doctors,
 }: {
   lang: Lang;
   settings?: any;
+  doctors?: any[];
 }) {
   const t = tr(lang).contact;
   const n = (x: string) => (lang === "bn" ? toBn(x) : x);
@@ -321,7 +374,7 @@ export function ContactView({
     <main>
       <PageHero eyebrow={tr(lang).nav.contact.toUpperCase()} title={t.h} crumbs={[home(lang), { label: tr(lang).nav.contact }]} />
       <section id="book" className="scroll-mt-24 bg-white px-4 pt-16 md:px-8 md:pt-24">
-        <div className="mx-auto max-w-4xl"><BookingForm lang={lang} /></div>
+        <div className="mx-auto max-w-4xl"><BookingForm lang={lang} doctors={doctors} /></div>
       </section>
       <section className="bg-white px-4 py-16 md:px-8 md:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2">

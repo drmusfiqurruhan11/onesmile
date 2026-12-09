@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ContactView } from "@/components/views/InnerViews";
-import { getDbSiteSettings } from "@/lib/data/db";
+import { getDbDoctors, getDbSiteSettings } from "@/lib/data/db";
 
 export const metadata: Metadata = {
   title: "যোগাযোগ ও ঠিকানা",
@@ -11,6 +11,6 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function Page() {
-  const settings = await getDbSiteSettings();
-  return <ContactView lang="bn" settings={settings} />;
+  const [settings, doctors] = await Promise.all([getDbSiteSettings(), getDbDoctors()]);
+  return <ContactView lang="bn" settings={settings} doctors={doctors} />;
 }

@@ -20,6 +20,7 @@ import {
   CheckCircle,
   AlertCircle,
 } from "lucide-react";
+import AdminDashboardSkeleton from "@/components/admin/AdminDashboardSkeleton";
 
 const NAV_ITEMS = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
@@ -37,24 +38,47 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const router = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [supabaseConnected, setSupabaseConnected] = useState<boolean | null>(null);
+  const [enteringSkeleton, setEnteringSkeleton] = useState(false);
 
   const isLoginPage = pathname === "/admin/login";
 
   useEffect(() => {
-    if (!isLoginPage) {
-      fetch("/api/auth/me")
-        .then((res) => res.json())
-        .then((data) => {
-          if (data.authenticated) {
-            setSupabaseConnected(Boolean(data.supabaseConnected));
-          }
-        })
-        .catch(() => {});
+    if (isLoginPage) return;
+
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      if (!sessionStorage.getItem("ons_cms_entered")) {
+        setEnteringSkeleton(true);
+        timer = setTimeout(() => {
+          sessionStorage.setItem("ons_cms_entered", "1");
+          setEnteringSkeleton(false);
+        }, 1800);
+      }
+    } catch {
+      // Ignore sessionStorage access errors in restricted environments
     }
+
+    fetch("/api/auth/me")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.authenticated) {
+          setSupabaseConnected(Boolean(data.supabaseConnected));
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      if (timer) clearTimeout(timer);
+    };
   }, [isLoginPage]);
 
   const handleLogout = async () => {
     try {
+      try {
+        sessionStorage.removeItem("ons_cms_entered");
+      } catch {
+        // ignore
+      }
       await fetch("/api/auth/logout", { method: "POST" });
       router.push("/admin/login");
       router.refresh();
@@ -65,6 +89,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   if (isLoginPage) {
     return <>{children}</>;
+  }
+
+  if (enteringSkeleton) {
+    return (
+      <AdminDashboardSkeleton
+        message="Welcome back · Loading your One Smile CMS..."
+        durationMs={1800}
+      />
+    );
   }
 
   return (

@@ -87,8 +87,8 @@ export async function POST(req: NextRequest) {
     const arrayBuffer = await file.arrayBuffer();
     const inputBuffer = Buffer.from(arrayBuffer);
 
-    // Doctor portraits need smaller max dimensions than wide gallery/service photos
-    const maxDimension = folder === "doctors" ? 1000 : 1800;
+    // Doctor portraits/chamber photos use 1400px max dimension for crisp high-DPI display
+    const maxDimension = folder === "doctors" ? 1400 : 1800;
     const optimized = await optimizeToWebp(inputBuffer, { maxDimension });
 
     const supabase = await ensurePublicMediaBucket();

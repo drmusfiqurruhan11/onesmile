@@ -87,6 +87,18 @@ INSERT INTO doctors (slug, name, initials, role_en, role_bn, creds, bio_en, bio_
     'সার্বিক ফ্যামিলি ডেন্টিস্ট্রি ও দাঁতের যত্নে অভিজ্ঞ।',
     FALSE,
     5
+),
+(
+    'susmita-bhowmik',
+    'Dr. Susmita Bhowmik',
+    'SB',
+    'Endodontics & Aesthetic Dentistry',
+    'এন্ডোডন্টিক্স ও এস্থেটিক ডেন্টিস্ট্রি',
+    'BDS, PGT, Special Training on Endodontics & Aesthetic Dentistry',
+    'Trained in endodontic procedures and aesthetic dentistry for natural, comfortable smile care.',
+    'এন্ডোডন্টিক চিকিৎসা ও এস্থেটিক ডেন্টিস্ট্রিতে বিশেষ প্রশিক্ষণপ্রাপ্ত চিকিৎসক।',
+    FALSE,
+    6
 );
 
 -- 3. Insert All 10 Services
