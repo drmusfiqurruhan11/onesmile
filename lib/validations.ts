@@ -119,7 +119,7 @@ export const GalleryItemSchema = z.object({
   title_en: z.string().max(150).optional().default(""),
   title_bn: z.string().max(150).optional().default(""),
   image_url: z.string().min(1),
-  category: z.enum(["clinic", "treatments", "microscope", "smile-makeover", "equipment"]).default("clinic"),
+  category: z.enum(["lounge", "clinic", "treatments", "microscope", "smile-makeover", "equipment"]).default("clinic"),
   caption_en: z.string().optional().default(""),
   caption_bn: z.string().optional().default(""),
   order_index: z.number().int().default(0),

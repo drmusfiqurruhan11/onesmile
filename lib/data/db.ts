@@ -212,7 +212,7 @@ export interface DbGalleryItem {
   title_en?: string;
   title_bn?: string;
   image_url: string;
-  category: "clinic" | "treatments" | "microscope" | "smile-makeover" | "equipment";
+  category: "lounge" | "clinic" | "treatments" | "microscope" | "smile-makeover" | "equipment";
   caption_en?: string;
   caption_bn?: string;
   order_index: number;

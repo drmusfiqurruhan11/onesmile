@@ -20,12 +20,14 @@ export default function HomeView({
   rating,
   videos,
   doctors,
+  loungeItems,
 }: {
   lang?: Lang;
   reviews?: any[];
   rating?: { score: number; count: number };
   videos?: any[];
   doctors?: any[];
+  loungeItems?: any[];
 }) {
   return (
     <SmoothScroll>
@@ -34,7 +36,7 @@ export default function HomeView({
         {/* everything after the hero slides up over it */}
         <div className="relative z-10 rounded-t-[2rem] bg-[var(--cream)] md:rounded-t-[3rem] [&>section:first-child]:rounded-t-[2rem] md:[&>section:first-child]:rounded-t-[3rem]">
         <Doctors doctors={doctors} />
-        <Lounge />
+        <Lounge items={loungeItems} />
         <MicroscopeZoom />
         <Services />
         <Reviews lang={lang} reviews={reviews} score={rating?.score} count={rating?.count} />

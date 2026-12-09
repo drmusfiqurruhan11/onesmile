@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import HomeView from "@/components/views/HomeView";
-import { getDbDoctors, getDbReviews, getDbSiteSettings, getDbVideos } from "@/lib/data/db";
+import { getDbDoctors, getDbGallery, getDbReviews, getDbSiteSettings, getDbVideos } from "@/lib/data/db";
 
 export const metadata: Metadata = {
   title: "ওয়ান স্মাইল ডেন্টাল লাউঞ্জ | উত্তরার মাইক্রোস্কোপ ডেন্টিস্ট",
@@ -11,12 +11,15 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function HomeBn() {
-  const [reviews, settings, videos, doctors] = await Promise.all([
+  const [reviews, settings, videos, doctors, gallery] = await Promise.all([
     getDbReviews(),
     getDbSiteSettings(),
     getDbVideos(),
     getDbDoctors(),
+    getDbGallery(),
   ]);
+
+  const loungeItems = gallery.filter((g) => g.category === "lounge");
 
   return (
     <HomeView
@@ -25,6 +28,7 @@ export default async function HomeBn() {
       rating={{ score: settings.rating_score, count: settings.rating_count }}
       videos={videos}
       doctors={doctors}
+      loungeItems={loungeItems}
     />
   );
 }
