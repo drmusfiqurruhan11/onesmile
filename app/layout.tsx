@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://onesmilebd.com"),
   title: { default: "One Smile Dental Lounge | Microscope Dentist in Uttara, Dhaka", template: "%s | One Smile Dental Lounge" },
   description:
-    "Uttara's first microscope dentistry since 2015. Microscopic root canal, medical diastema correction and dental implants at One Smile Dental Lounge, Sector 11, Uttara.",
+    "Uttara's first microscope dentistry since 2015. Microscopic root canal, midline diastema correction and dental implants at One Smile Dental Lounge, Sector 11, Uttara.",
 };
 
 export const viewport: Viewport = { themeColor: "#FBFAF7", width: "device-width", initialScale: 1 };

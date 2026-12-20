@@ -7,8 +7,8 @@ import type { Lang } from "@/lib/i18n";
    Inline styles only (no Tailwind restart needed). */
 const COPIES: Record<string, Record<Lang, string>> = {
   "root-canal": {
-    en: "You prefer a *painless* root canal. And we *provide* *that* for you.",
-    bn: "আপনি চান *ব্যথাহীন* রুট ক্যানাল। আর আমরা *সেটাই* *দিই।*",
+    en: "We prioritise your *comfort* with effective *local* *anaesthesia.*",
+    bn: "কার্যকর লোকাল *অ্যানেস্থেশিয়ায়* আপনার *আরামই* আমাদের *অগ্রাধিকার।*",
   },
   "dental-implants": {
     en: "Not a denture. A *real* tooth, *fixed* for *years.*",

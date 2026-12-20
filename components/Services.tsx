@@ -10,7 +10,7 @@ import Link from "next/link";
 
 const LIST = [
   { t: "Microscope root canal", d: "Hidden canals found and sealed under up to 20× magnification.", img: "/services/01_microscope.jpg", href: "/services/root-canal", alt: "Dental operating microscope over a treatment chair" },
-  { t: "Medical diastema correction", d: "Close the front-teeth gap with a natural, lasting result.", img: "/services/02_diastema.jpg", href: "/services/veneers-esthetic", alt: "Close-up of a smile with a gap between the front teeth" },
+  { t: "Midline diastema correction", d: "Close the front-teeth gap with a natural, lasting result.", img: "/services/02_diastema.jpg", href: "/services/veneers-esthetic", alt: "Close-up of a smile with a gap between the front teeth" },
   { t: "Dental implants", d: "Fixed, natural-feeling replacement for missing teeth.", img: "/services/03_implant.jpg", href: "/services/dental-implants", alt: "Dental implant, abutment and ceramic crown" },
   { t: "Laser whitening", d: "Brighter teeth, safely, in a single visit.", img: "/services/04_whitening.jpg", href: "/services/whitening", alt: "Bright white smile after teeth whitening" },
   { t: "Cosmetic restoration", d: "Chipped or worn teeth rebuilt to look like your own.", img: "/services/05_cosmetic.jpg", href: "/services/veneers-esthetic", alt: "Porcelain veneers beside a before-and-after tooth model" },

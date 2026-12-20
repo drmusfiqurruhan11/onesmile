@@ -39,14 +39,14 @@ const PAGES: Record<string, Page> = {
   "root-canal": {
     en: {
       h: "Is this happening to you?", tap: "Tap the ones that match you.",
-      none: "Not every toothache needs a root canal. An X-ray tells us for sure.",
+      none: "Not every toothache needs a root canal. A clinical exam and, when needed, an X-ray help us decide the right treatment.",
       some: (n) => `${n} of 4 match. Don't wait. Saving the tooth is easier early.`,
       foot: "Not every toothache needs a root canal.",
       cta: "Ask about a check-up", ctaSome: "Send these to reception",
     },
     bn: {
       h: "আপনার কি এমন হচ্ছে?", tap: "যেগুলো মেলে, চাপুন।",
-      none: "সব দাঁতব্যথায় রুট ক্যানাল লাগে না। এক্স-রে করলেই বোঝা যায়।",
+      none: "সব দাঁতব্যথায় রুট ক্যানাল লাগে না। ক্লিনিক্যাল পরীক্ষা ও প্রয়োজনীয় এক্স-রের মাধ্যমে চিকিৎসা নির্ধারণ করা হয়।",
       some: (n) => `৪টির মধ্যে ${n}টি মিলেছে। দেরি করবেন না, আগে এলে দাঁত বাঁচানো সহজ।`,
       foot: "সব দাঁতব্যথায় রুট ক্যানাল লাগে না।",
       cta: "চেক-আপের জন্য জানতে চাই", ctaSome: "লক্ষণগুলো রিসেপশনে পাঠান",
