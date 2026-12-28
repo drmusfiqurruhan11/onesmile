@@ -8,6 +8,7 @@ import Implant from "@/components/Implant";
 import { Reviews, WhyUs, Faq, Contact } from "@/components/Extras";
 import ReelsSection from "@/components/Reels";
 import SmoothScroll from "@/components/SmoothScroll";
+import FreebiePopup, { type PopupSettings } from "@/components/FreebiePopup";
 
 /* Section colour map (1 = green, 2 = purple, 0 = white/cream):
    Hero 1 · Doctors 0 · Lounge 0 · Microscope 2 · Services 0 · Reviews 0 ·
@@ -21,6 +22,8 @@ export default function HomeView({
   videos,
   doctors,
   loungeItems,
+  freebieSettings,
+  freebieUnlocked = false,
 }: {
   lang?: Lang;
   reviews?: any[];
@@ -28,6 +31,8 @@ export default function HomeView({
   videos?: any[];
   doctors?: any[];
   loungeItems?: any[];
+  freebieSettings?: PopupSettings;
+  freebieUnlocked?: boolean;
 }) {
   return (
     <SmoothScroll>
@@ -48,6 +53,7 @@ export default function HomeView({
         <Contact lang={lang} />
         </div>
       </main>
+      <FreebiePopup lang={lang} settings={freebieSettings} alreadyUnlocked={freebieUnlocked} />
     </SmoothScroll>
   );
 }

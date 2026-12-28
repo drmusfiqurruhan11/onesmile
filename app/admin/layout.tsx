@@ -11,6 +11,7 @@ import {
   Video,
   Image as ImageIcon,
   CalendarCheck,
+  FileText,
   Settings,
   LogOut,
   ExternalLink,
@@ -30,6 +31,7 @@ const NAV_ITEMS = [
   { label: "Videos & Reels", href: "/admin/videos", icon: Video },
   { label: "Gallery Photos", href: "/admin/gallery", icon: ImageIcon },
   { label: "Bookings & Leads", href: "/admin/bookings", icon: CalendarCheck },
+  { label: "Free Guides & PDFs", href: "/admin/guides", icon: FileText },
   { label: "Site Settings", href: "/admin/settings", icon: Settings },
 ];
 

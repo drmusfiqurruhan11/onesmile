@@ -1,6 +1,15 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import HomeView from "@/components/views/HomeView";
-import { getDbDoctors, getDbGallery, getDbReviews, getDbSiteSettings, getDbVideos } from "@/lib/data/db";
+import {
+  getDbDoctors,
+  getDbFreebieSettings,
+  getDbGallery,
+  getDbReviews,
+  getDbSiteSettings,
+  getDbVideos,
+} from "@/lib/data/db";
+import { GUIDES_COOKIE_NAME, verifyGuideAccessToken } from "@/lib/security";
 
 export const metadata: Metadata = {
   title: "ওয়ান স্মাইল ডেন্টাল লাউঞ্জ | উত্তরার মাইক্রোস্কোপ ডেন্টিস্ট",
@@ -11,12 +20,15 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function HomeBn() {
-  const [reviews, settings, videos, doctors, gallery] = await Promise.all([
+  const cookieStore = await cookies();
+  const [reviews, settings, videos, doctors, gallery, freebieSettings, guideSession] = await Promise.all([
     getDbReviews(),
     getDbSiteSettings(),
     getDbVideos(),
     getDbDoctors(),
     getDbGallery(),
+    getDbFreebieSettings(),
+    verifyGuideAccessToken(cookieStore.get(GUIDES_COOKIE_NAME)?.value),
   ]);
 
   const loungeItems = gallery.filter((g) => g.category === "lounge");
@@ -29,6 +41,8 @@ export default async function HomeBn() {
       videos={videos}
       doctors={doctors}
       loungeItems={loungeItems}
+      freebieSettings={freebieSettings}
+      freebieUnlocked={Boolean(guideSession)}
     />
   );
 }

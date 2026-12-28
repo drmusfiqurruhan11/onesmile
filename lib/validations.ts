@@ -142,3 +142,94 @@ export const AppointmentStatusSchema = z.object({
   id: z.string().uuid(),
   status: z.enum(["pending", "confirmed", "completed", "cancelled"]),
 });
+
+// ==============================================================================
+// Free Patient Guides / Lead Magnet Schemas
+// ==============================================================================
+
+export const GUIDE_CATEGORIES = [
+  "general",
+  "root-canal",
+  "implant",
+  "whitening",
+  "braces-aligners",
+  "cosmetic",
+  "gum-care",
+  "kids-dental",
+  "surgery-aftercare",
+] as const;
+
+export const FreebieLeadSchema = z.object({
+  name: z.string().trim().min(2, "Please enter your full name.").max(150),
+  phone: z
+    .string()
+    .trim()
+    .regex(/^(?:\+?88)?01[3-9]\d{8}$/, "Please enter a valid Bangladeshi mobile number (e.g. 01710077399)."),
+  gender: z
+    .enum(["", "male", "female", "other", "prefer_not_to_say"])
+    .optional()
+    .default(""),
+  age: z
+    .union([z.number(), z.string(), z.null(), z.undefined()])
+    .transform((val) => {
+      if (val === "" || val === null || val === undefined) return null;
+      const num = typeof val === "number" ? val : Number(String(val).trim());
+      return Number.isFinite(num) ? Math.trunc(num) : NaN;
+    })
+    .refine((val) => val === null || (val >= 1 && val <= 120), {
+      message: "Age must be between 1 and 120.",
+    }),
+  email: z
+    .string()
+    .trim()
+    .max(255)
+    .optional()
+    .default("")
+    .refine((val) => val === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val), {
+      message: "Please enter a valid email address.",
+    }),
+  lang: z.enum(["en", "bn"]).optional().default("en"),
+});
+
+export const FreebieGuideSchema = z.object({
+  id: z.string().uuid().optional(),
+  title_en: z.string().trim().min(2, "English title is required.").max(200),
+  title_bn: z.string().trim().max(200).optional().default(""),
+  description_en: z.string().trim().max(1000).optional().default(""),
+  description_bn: z.string().trim().max(1000).optional().default(""),
+  category: z.enum(GUIDE_CATEGORIES).default("general"),
+  storage_path: z
+    .string()
+    .trim()
+    .min(3, "Please upload a PDF file first.")
+    .max(500)
+    .refine((p) => !p.includes("..") && !p.startsWith("/"), {
+      message: "Invalid storage path.",
+    }),
+  original_filename: z.string().trim().min(1).max(255).default("guide.pdf"),
+  file_size_bytes: z.number().int().min(0).max(25 * 1024 * 1024).default(0),
+  page_count: z.number().int().min(1).max(500).nullable().optional().default(null),
+  order_index: z.number().int().min(0).max(10000).default(0),
+  is_active: z.boolean().default(true),
+});
+
+export const FreebieSettingsSchema = z.object({
+  is_popup_enabled: z.boolean().default(true),
+  scroll_trigger_percent: z.number().int().min(5).max(90).default(22),
+  popup_badge_en: z.string().trim().min(1).max(60),
+  popup_badge_bn: z.string().trim().max(80).optional().default(""),
+  popup_title_en: z.string().trim().min(2).max(160),
+  popup_title_bn: z.string().trim().max(200).optional().default(""),
+  popup_subtitle_en: z.string().trim().max(400).optional().default(""),
+  popup_subtitle_bn: z.string().trim().max(400).optional().default(""),
+  popup_cta_en: z.string().trim().min(1).max(60),
+  popup_cta_bn: z.string().trim().max(80).optional().default(""),
+  form_title_en: z.string().trim().min(2).max(180),
+  form_title_bn: z.string().trim().max(220).optional().default(""),
+  form_subtitle_en: z.string().trim().max(500).optional().default(""),
+  form_subtitle_bn: z.string().trim().max(500).optional().default(""),
+  library_title_en: z.string().trim().min(2).max(180),
+  library_title_bn: z.string().trim().max(220).optional().default(""),
+  library_subtitle_en: z.string().trim().max(500).optional().default(""),
+  library_subtitle_bn: z.string().trim().max(500).optional().default(""),
+});

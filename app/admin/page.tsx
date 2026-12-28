@@ -9,6 +9,7 @@ import {
   Video,
   Image as ImageIcon,
   CalendarCheck,
+  FileText,
   ArrowUpRight,
   Clock,
   Phone,
@@ -26,6 +27,8 @@ interface DashboardStats {
   videos: number;
   gallery: number;
   bookings: number;
+  guides: number;
+  guideLeads: number;
   ratingScore: number;
   ratingCount: number;
 }
@@ -38,6 +41,8 @@ export default function AdminDashboardPage() {
     videos: 8,
     gallery: 6,
     bookings: 1,
+    guides: 0,
+    guideLeads: 0,
     ratingScore: 4.8,
     ratingCount: 376,
   });
@@ -46,7 +51,7 @@ export default function AdminDashboardPage() {
 
   const fetchDashboardData = async () => {
     try {
-      const [svcRes, docRes, revRes, vidRes, galRes, bkgRes, setRes] = await Promise.all([
+      const [svcRes, docRes, revRes, vidRes, galRes, bkgRes, setRes, guideRes, gLeadRes] = await Promise.all([
         fetch("/api/admin/services"),
         fetch("/api/admin/doctors"),
         fetch("/api/admin/reviews"),
@@ -54,9 +59,11 @@ export default function AdminDashboardPage() {
         fetch("/api/admin/gallery"),
         fetch("/api/admin/bookings"),
         fetch("/api/admin/settings"),
+        fetch("/api/admin/guides"),
+        fetch("/api/admin/guides/leads"),
       ]);
 
-      const [services, doctors, reviews, videos, gallery, bookings, settings] = await Promise.all([
+      const [services, doctors, reviews, videos, gallery, bookings, settings, guidesData, guideLeadsData] = await Promise.all([
         svcRes.json(),
         docRes.json(),
         revRes.json(),
@@ -64,6 +71,8 @@ export default function AdminDashboardPage() {
         galRes.json(),
         bkgRes.json(),
         setRes.json(),
+        guideRes.json(),
+        gLeadRes.json(),
       ]);
 
       setStats({
@@ -73,6 +82,8 @@ export default function AdminDashboardPage() {
         videos: videos.videos?.length || 8,
         gallery: gallery.gallery?.length || 6,
         bookings: bookings.appointments?.length || 0,
+        guides: guidesData.guides?.length || 0,
+        guideLeads: guideLeadsData.leads?.length || 0,
         ratingScore: settings.settings?.rating_score || 4.8,
         ratingCount: settings.settings?.rating_count || 376,
       });
@@ -119,6 +130,7 @@ export default function AdminDashboardPage() {
     { label: "Videos & Reels", count: stats.videos, href: "/admin/videos", icon: Video, color: "bg-blue-50 text-blue-700" },
     { label: "Gallery Photos", count: stats.gallery, href: "/admin/gallery", icon: ImageIcon, color: "bg-teal-50 text-teal-700" },
     { label: "Patient Bookings", count: stats.bookings, href: "/admin/bookings", icon: CalendarCheck, color: "bg-rose-50 text-rose-700" },
+    { label: "Free PDF Guides", count: stats.guides, sub: `${stats.guideLeads} lead${stats.guideLeads === 1 ? "" : "s"} collected`, href: "/admin/guides", icon: FileText, color: "bg-lime-50 text-lime-700" },
   ];
 
   return (

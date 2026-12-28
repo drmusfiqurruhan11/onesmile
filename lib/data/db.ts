@@ -778,3 +778,381 @@ export async function updateDbAppointmentStatus(id: string, status: DbAppointmen
   }
   return true;
 }
+
+// ==============================================================================
+// 8. FREE PATIENT GUIDES (PDF Lead Magnet, Leads & Popup Settings)
+// ==============================================================================
+
+export const GUIDES_BUCKET_NAME = "private-guides";
+
+export interface DbFreebieGuide {
+  id?: string;
+  title_en: string;
+  title_bn?: string;
+  description_en?: string;
+  description_bn?: string;
+  category: string;
+  storage_path: string;
+  original_filename: string;
+  file_size_bytes: number;
+  page_count?: number | null;
+  download_count?: number;
+  order_index: number;
+  is_active: boolean;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface DbFreebieLead {
+  id?: string;
+  name: string;
+  phone: string;
+  gender?: string;
+  age?: number | null;
+  email?: string;
+  lang: "en" | "bn";
+  ip_address?: string;
+  created_at?: string;
+}
+
+export interface DbFreebieSettings {
+  id?: string;
+  is_popup_enabled: boolean;
+  scroll_trigger_percent: number;
+  popup_badge_en: string;
+  popup_badge_bn: string;
+  popup_title_en: string;
+  popup_title_bn: string;
+  popup_subtitle_en: string;
+  popup_subtitle_bn: string;
+  popup_cta_en: string;
+  popup_cta_bn: string;
+  form_title_en: string;
+  form_title_bn: string;
+  form_subtitle_en: string;
+  form_subtitle_bn: string;
+  library_title_en: string;
+  library_title_bn: string;
+  library_subtitle_en: string;
+  library_subtitle_bn: string;
+  updated_at?: string;
+}
+
+export const DEFAULT_FREEBIE_SETTINGS: DbFreebieSettings = {
+  is_popup_enabled: true,
+  scroll_trigger_percent: 22,
+  popup_badge_en: "Free Patient Gift",
+  popup_badge_bn: "ফ্রি পেশেন্ট গাইড",
+  popup_title_en: "Free Dental Care PDF Guides",
+  popup_title_bn: "চিকিৎসা পরবর্তী ফ্রি PDF গাইড",
+  popup_subtitle_en: "Get aftercare checklists for Root Canal, Implants & more — prepared by our doctors.",
+  popup_subtitle_bn: "রুট ক্যানাল, ইমপ্লান্ট ও অন্যান্য চিকিৎসার পর কী মেনে চলবেন — ডাক্তারদের তৈরি ফ্রি চেকলিস্ট।",
+  popup_cta_en: "Get Free Guides",
+  popup_cta_bn: "ফ্রি গাইড নিন",
+  form_title_en: "Unlock Free Dental Care Guides",
+  form_title_bn: "ফ্রি ডেন্টাল কেয়ার গাইড আনলক করুন",
+  form_subtitle_en: "Share your details once to get instant access to preview and download all doctor-prepared PDF guides for 7 days.",
+  form_subtitle_bn: "একবার তথ্য দিলেই ৭ দিনের জন্য আমাদের ডাক্তারদের তৈরি সব PDF গাইড প্রিভিউ ও ডাউনলোড করতে পারবেন।",
+  library_title_en: "Your Free Dental Care Guides",
+  library_title_bn: "আপনার ফ্রি ডেন্টাল কেয়ার গাইডসমূহ",
+  library_subtitle_en: "Preview or download any aftercare checklist prepared by One Smile Dental Lounge.",
+  library_subtitle_bn: "ওয়ান স্মাইল ডেন্টাল লাউঞ্জের তৈরি যেকোনো আফটারকেয়ার গাইড প্রিভিউ বা ডাউনলোড করুন।",
+};
+
+let memoryFreebieSettings: DbFreebieSettings = { ...DEFAULT_FREEBIE_SETTINGS };
+let memoryFreebieGuides: DbFreebieGuide[] = [];
+let memoryFreebieLeads: DbFreebieLead[] = [];
+
+export async function getDbFreebieSettings(): Promise<DbFreebieSettings> {
+  if (isSupabaseConfigured()) {
+    try {
+      const supabase = getSupabaseAdminClient() || getSupabaseServerClient();
+      if (supabase) {
+        const { data, error } = await supabase
+          .from("freebie_settings")
+          .select("*")
+          .limit(1)
+          .maybeSingle();
+        if (!error && data) {
+          return {
+            ...DEFAULT_FREEBIE_SETTINGS,
+            ...data,
+            is_popup_enabled: Boolean(data.is_popup_enabled),
+            scroll_trigger_percent: Number(data.scroll_trigger_percent) || 22,
+          };
+        }
+      }
+    } catch (e) {
+      console.warn("Supabase fetch freebie_settings failed, falling back to defaults:", e);
+    }
+  }
+  return memoryFreebieSettings;
+}
+
+export async function updateDbFreebieSettings(
+  settings: Partial<DbFreebieSettings>
+): Promise<DbFreebieSettings> {
+  const { id: _id, updated_at: _u, ...cleanSettings } = settings;
+  memoryFreebieSettings = { ...memoryFreebieSettings, ...cleanSettings };
+
+  if (isSupabaseConfigured()) {
+    const supabase = getSupabaseAdminClient();
+    if (supabase) {
+      const { data: existing, error: fetchErr } = await supabase
+        .from("freebie_settings")
+        .select("id")
+        .limit(1)
+        .maybeSingle();
+      if (fetchErr) throw new Error(fetchErr.message);
+
+      if (existing?.id) {
+        const { data, error } = await supabase
+          .from("freebie_settings")
+          .update(cleanSettings)
+          .eq("id", existing.id)
+          .select()
+          .single();
+        if (error) throw new Error(error.message);
+        if (data) return { ...DEFAULT_FREEBIE_SETTINGS, ...data };
+      } else {
+        const { id: _memId, updated_at: _mu, ...insertPayload } = memoryFreebieSettings;
+        const { data, error } = await supabase
+          .from("freebie_settings")
+          .insert(insertPayload)
+          .select()
+          .single();
+        if (error) throw new Error(error.message);
+        if (data) return { ...DEFAULT_FREEBIE_SETTINGS, ...data };
+      }
+    }
+  }
+  return memoryFreebieSettings;
+}
+
+export async function getDbFreebieGuides(includeInactive = false): Promise<DbFreebieGuide[]> {
+  if (isSupabaseConfigured()) {
+    try {
+      const supabase = getSupabaseAdminClient();
+      if (supabase) {
+        let q = supabase
+          .from("freebie_guides")
+          .select("*")
+          .order("order_index", { ascending: true })
+          .order("created_at", { ascending: false });
+        if (!includeInactive) {
+          q = q.eq("is_active", true);
+        }
+        const { data, error } = await q;
+        if (!error && data) {
+          return data;
+        }
+      }
+    } catch (e) {
+      console.warn("Supabase fetch freebie_guides failed, falling back to memory:", e);
+    }
+  }
+  const sorted = [...memoryFreebieGuides].sort((a, b) => a.order_index - b.order_index);
+  return includeInactive ? sorted : sorted.filter((g) => g.is_active);
+}
+
+export async function getDbFreebieGuideById(id: string): Promise<DbFreebieGuide | null> {
+  if (isSupabaseConfigured() && isUuid(id)) {
+    try {
+      const supabase = getSupabaseAdminClient();
+      if (supabase) {
+        const { data, error } = await supabase
+          .from("freebie_guides")
+          .select("*")
+          .eq("id", id)
+          .maybeSingle();
+        if (!error && data) return data;
+      }
+    } catch (e) {
+      console.warn("Supabase fetch single freebie_guide failed:", e);
+    }
+  }
+  return memoryFreebieGuides.find((g) => g.id === id) || null;
+}
+
+export async function saveDbFreebieGuide(guide: DbFreebieGuide): Promise<{
+  saved: DbFreebieGuide;
+  previousStoragePath?: string;
+}> {
+  let previousStoragePath: string | undefined;
+
+  if (isSupabaseConfigured()) {
+    const supabase = getSupabaseAdminClient();
+    if (supabase) {
+      const { id, download_count: _dc, created_at: _c, updated_at: _u, ...rest } = guide;
+
+      if (isUuid(id)) {
+        const { data: prev } = await supabase
+          .from("freebie_guides")
+          .select("storage_path")
+          .eq("id", id)
+          .maybeSingle();
+        if (prev?.storage_path && prev.storage_path !== rest.storage_path) {
+          previousStoragePath = prev.storage_path;
+        }
+
+        const { data, error } = await supabase
+          .from("freebie_guides")
+          .update(rest)
+          .eq("id", id)
+          .select()
+          .single();
+        if (error) throw new Error(error.message);
+        if (data) return { saved: data, previousStoragePath };
+      } else {
+        const { data, error } = await supabase
+          .from("freebie_guides")
+          .insert(rest)
+          .select()
+          .single();
+        if (error) throw new Error(error.message);
+        if (data) return { saved: data };
+      }
+    }
+  }
+
+  const idx = memoryFreebieGuides.findIndex((g) => g.id === guide.id);
+  if (idx >= 0) {
+    if (memoryFreebieGuides[idx].storage_path !== guide.storage_path) {
+      previousStoragePath = memoryFreebieGuides[idx].storage_path;
+    }
+    const updated: DbFreebieGuide = {
+      ...memoryFreebieGuides[idx],
+      ...guide,
+      updated_at: new Date().toISOString(),
+    };
+    memoryFreebieGuides[idx] = updated;
+    return { saved: updated, previousStoragePath };
+  }
+
+  const created: DbFreebieGuide = {
+    ...guide,
+    id: `guide-${Date.now()}`,
+    download_count: 0,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  };
+  memoryFreebieGuides.push(created);
+  return { saved: created };
+}
+
+export async function deleteDbFreebieGuide(id: string): Promise<{ deleted: boolean; storagePath?: string }> {
+  let storagePath: string | undefined;
+
+  if (isSupabaseConfigured() && isUuid(id)) {
+    const supabase = getSupabaseAdminClient();
+    if (supabase) {
+      const { data: existing } = await supabase
+        .from("freebie_guides")
+        .select("storage_path")
+        .eq("id", id)
+        .maybeSingle();
+      storagePath = existing?.storage_path;
+
+      const { error } = await supabase.from("freebie_guides").delete().eq("id", id);
+      if (error) throw new Error(error.message);
+      return { deleted: true, storagePath };
+    }
+  }
+
+  const memItem = memoryFreebieGuides.find((g) => g.id === id);
+  storagePath = memItem?.storage_path;
+  memoryFreebieGuides = memoryFreebieGuides.filter((g) => g.id !== id);
+  return { deleted: true, storagePath };
+}
+
+export async function incrementDbFreebieGuideDownloads(id: string): Promise<void> {
+  if (isSupabaseConfigured() && isUuid(id)) {
+    try {
+      const supabase = getSupabaseAdminClient();
+      if (supabase) {
+        const { data } = await supabase
+          .from("freebie_guides")
+          .select("download_count")
+          .eq("id", id)
+          .maybeSingle();
+        const nextCount = (Number(data?.download_count) || 0) + 1;
+        await supabase
+          .from("freebie_guides")
+          .update({ download_count: nextCount })
+          .eq("id", id);
+        return;
+      }
+    } catch (e) {
+      console.warn("Failed to increment download_count:", e);
+    }
+  }
+
+  const memItem = memoryFreebieGuides.find((g) => g.id === id);
+  if (memItem) {
+    memItem.download_count = (memItem.download_count || 0) + 1;
+  }
+}
+
+export async function getDbFreebieLeads(): Promise<DbFreebieLead[]> {
+  if (isSupabaseConfigured()) {
+    try {
+      const supabase = getSupabaseAdminClient();
+      if (supabase) {
+        const { data, error } = await supabase
+          .from("freebie_leads")
+          .select("*")
+          .order("created_at", { ascending: false });
+        if (!error && data) return data;
+      }
+    } catch (e) {
+      console.warn("Supabase fetch freebie_leads failed, falling back to memory:", e);
+    }
+  }
+  return memoryFreebieLeads;
+}
+
+export async function createDbFreebieLead(
+  lead: Omit<DbFreebieLead, "id" | "created_at">
+): Promise<DbFreebieLead> {
+  if (isSupabaseConfigured()) {
+    const supabase = getSupabaseAdminClient();
+    if (supabase) {
+      const { data, error } = await supabase
+        .from("freebie_leads")
+        .insert({
+          name: lead.name,
+          phone: lead.phone,
+          gender: lead.gender || "",
+          age: lead.age ?? null,
+          email: lead.email || "",
+          lang: lead.lang || "en",
+          ip_address: lead.ip_address || "",
+        })
+        .select()
+        .single();
+      if (error) throw new Error(error.message);
+      if (data) return data;
+    }
+  }
+
+  const created: DbFreebieLead = {
+    ...lead,
+    id: `lead-${Date.now()}`,
+    created_at: new Date().toISOString(),
+  };
+  memoryFreebieLeads.unshift(created);
+  return created;
+}
+
+export async function deleteDbFreebieLead(id: string): Promise<boolean> {
+  if (isSupabaseConfigured() && isUuid(id)) {
+    const supabase = getSupabaseAdminClient();
+    if (supabase) {
+      const { error } = await supabase.from("freebie_leads").delete().eq("id", id);
+      if (error) throw new Error(error.message);
+      return true;
+    }
+  }
+  memoryFreebieLeads = memoryFreebieLeads.filter((l) => l.id !== id);
+  return true;
+}

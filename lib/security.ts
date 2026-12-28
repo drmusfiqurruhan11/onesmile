@@ -8,6 +8,8 @@
  */
 
 const SESSION_COOKIE_NAME = "onesmile_admin_session";
+const GUIDES_COOKIE_NAME = "onesmile_guides_access";
+const GUIDES_COOKIE_MAX_AGE_SEC = 7 * 24 * 60 * 60; // 7 days
 const DEFAULT_SECRET = "onesmile-prod-secret-key-salt-2026-auth-token-protect";
 
 function getSecretKey(): string {
@@ -179,4 +181,82 @@ export function sanitizeString(val: unknown): string {
     .trim();
 }
 
-export { SESSION_COOKIE_NAME };
+// 8. Patient Guide Access Token (7-day signed cookie for unlocked PDF library)
+export interface GuideAccessPayload {
+  type: "guides_access";
+  leadId: string;
+  name: string;
+  iat: number;
+  exp: number;
+}
+
+export async function createGuideAccessToken(leadId: string, name: string): Promise<string> {
+  const now = Math.floor(Date.now() / 1000);
+  const payload: GuideAccessPayload = {
+    type: "guides_access",
+    leadId: sanitizeString(leadId),
+    name: sanitizeString(name).slice(0, 80),
+    iat: now,
+    exp: now + GUIDES_COOKIE_MAX_AGE_SEC,
+  };
+
+  const payloadEncoded = base64UrlEncode(JSON.stringify(payload));
+  const signature = await sign(payloadEncoded, getSecretKey());
+  return `${payloadEncoded}.${signature}`;
+}
+
+export async function verifyGuideAccessToken(
+  token: string | null | undefined
+): Promise<GuideAccessPayload | null> {
+  if (!token || typeof token !== "string" || !token.includes(".")) {
+    return null;
+  }
+
+  const [payloadEncoded, signature] = token.split(".");
+  if (!payloadEncoded || !signature) {
+    return null;
+  }
+
+  const expectedSignature = await sign(payloadEncoded, getSecretKey());
+  if (!timingSafeEqual(signature, expectedSignature)) {
+    return null;
+  }
+
+  try {
+    const jsonStr = base64UrlDecode(payloadEncoded);
+    const payload = JSON.parse(jsonStr) as Partial<GuideAccessPayload>;
+    if (payload.type !== "guides_access" || !payload.leadId || typeof payload.exp !== "number") {
+      return null;
+    }
+
+    const now = Math.floor(Date.now() / 1000);
+    if (payload.exp < now) {
+      return null;
+    }
+
+    return payload as GuideAccessPayload;
+  } catch {
+    return null;
+  }
+}
+
+// 9. PDF Magic Bytes Verification (%PDF-)
+export function isValidPdfBuffer(buffer: Buffer | Uint8Array): boolean {
+  if (!buffer || buffer.length < 5) return false;
+  return (
+    buffer[0] === 0x25 && // %
+    buffer[1] === 0x50 && // P
+    buffer[2] === 0x44 && // D
+    buffer[3] === 0x46 && // F
+    buffer[4] === 0x2d    // -
+  );
+}
+
+// 10. Safe CSV Cell Escaping (Prevents Excel formula injection)
+export function escapeCsvCell(value: unknown): string {
+  const str = String(value ?? "").replace(/\r?\n/g, " ");
+  const safe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
+
+export { SESSION_COOKIE_NAME, GUIDES_COOKIE_NAME, GUIDES_COOKIE_MAX_AGE_SEC };
