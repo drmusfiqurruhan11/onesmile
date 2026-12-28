@@ -35,6 +35,7 @@ export default function SiteFooter() {
               <li><Link className={col} href={lp(lang, "/doctors")}>{t.nav.doctors}</Link></li>
               <li><Link className={col} href={lp(lang, "/gallery")}>{f.gallery}</Link></li>
               <li><Link className={col} href={lp(lang, "/reviews")}>{f.reviews}</Link></li>
+              <li><Link className={col} href={lp(lang, "/free-guides")}>{lang === "bn" ? "ফ্রি PDF গাইড" : "Free PDF Guides"}</Link></li>
               <li><Link className={col} href={lp(lang, "/contact")}>{f.contact}</Link></li>
             </ul>
           </div>

@@ -215,6 +215,7 @@ export const FreebieGuideSchema = z.object({
 
 export const FreebieSettingsSchema = z.object({
   is_popup_enabled: z.boolean().default(true),
+  is_mini_button_enabled: z.boolean().default(true),
   scroll_trigger_percent: z.number().int().min(5).max(90).default(22),
   popup_badge_en: z.string().trim().min(1).max(60),
   popup_badge_bn: z.string().trim().max(80).optional().default(""),

@@ -38,6 +38,7 @@ type TabKey = "guides" | "leads" | "settings";
 
 const EMPTY_SETTINGS: DbFreebieSettings = {
   is_popup_enabled: true,
+  is_mini_button_enabled: true,
   scroll_trigger_percent: 22,
   popup_badge_en: "Free Patient Gift",
   popup_badge_bn: "ফ্রি পেশেন্ট গাইড",
@@ -884,15 +885,28 @@ export default function AdminGuidesPage() {
                   Control when and how the right-side popup appears on the home page.
                 </p>
               </div>
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--ink)]/15 bg-[var(--cream)] px-4 py-2 text-xs font-semibold">
-                <input
-                  type="checkbox"
-                  checked={settings.is_popup_enabled}
-                  onChange={(e) => setSettings({ ...settings, is_popup_enabled: e.target.checked })}
-                  className="h-4 w-4 accent-[var(--green-500)]"
-                />
-                {settings.is_popup_enabled ? "Popup Enabled" : "Popup Disabled"}
-              </label>
+              <div className="flex flex-wrap gap-2">
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--ink)]/15 bg-[var(--cream)] px-4 py-2 text-xs font-semibold">
+                  <input
+                    type="checkbox"
+                    checked={settings.is_popup_enabled}
+                    onChange={(e) => setSettings({ ...settings, is_popup_enabled: e.target.checked })}
+                    className="h-4 w-4 accent-[var(--green-500)]"
+                  />
+                  {settings.is_popup_enabled ? "Auto Popup On" : "Auto Popup Off"}
+                </label>
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--ink)]/15 bg-[var(--cream)] px-4 py-2 text-xs font-semibold">
+                  <input
+                    type="checkbox"
+                    checked={settings.is_mini_button_enabled !== false}
+                    onChange={(e) =>
+                      setSettings({ ...settings, is_mini_button_enabled: e.target.checked })
+                    }
+                    className="h-4 w-4 accent-[var(--plum-700)]"
+                  />
+                  {settings.is_mini_button_enabled !== false ? "Mini Gift Button On" : "Mini Gift Button Off"}
+                </label>
+              </div>
             </div>
 
             {settingsMessage && (
@@ -1115,8 +1129,26 @@ export default function AdminGuidesPage() {
                 </div>
               </div>
               <p className="mt-3 text-[11px] text-[var(--ink-60)]">
-                Appears from the bottom-right corner on the Home page after hero scroll ({settings.scroll_trigger_percent}%). Hidden once dismissed or after the visitor submits the form (7-day access cookie).
+                Appears from the bottom-right corner on the Home page after hero scroll ({settings.scroll_trigger_percent}%). Once dismissed (or after lead unlock), the compact floating gift pill stays accessible when enabled.
               </p>
+
+              <div className="mt-5 border-t border-[var(--ink)]/10 pt-4">
+                <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--ink-60)]">
+                  Minimized Floating Gift Pill
+                </p>
+                <div className="flex justify-end">
+                  <span
+                    className={`inline-flex items-center gap-2 rounded-full border border-[var(--plum-700)]/15 bg-white px-4 py-2 text-xs font-semibold text-[var(--plum-700)] shadow-md ${
+                      settings.is_mini_button_enabled === false ? "opacity-40 line-through" : ""
+                    }`}
+                  >
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--plum-700)] text-white">
+                      <Gift className="h-3 w-3" />
+                    </span>
+                    Free Guides
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </form>

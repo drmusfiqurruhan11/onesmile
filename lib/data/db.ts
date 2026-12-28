@@ -818,6 +818,7 @@ export interface DbFreebieLead {
 export interface DbFreebieSettings {
   id?: string;
   is_popup_enabled: boolean;
+  is_mini_button_enabled: boolean;
   scroll_trigger_percent: number;
   popup_badge_en: string;
   popup_badge_bn: string;
@@ -840,6 +841,7 @@ export interface DbFreebieSettings {
 
 export const DEFAULT_FREEBIE_SETTINGS: DbFreebieSettings = {
   is_popup_enabled: true,
+  is_mini_button_enabled: true,
   scroll_trigger_percent: 22,
   popup_badge_en: "Free Patient Gift",
   popup_badge_bn: "ফ্রি পেশেন্ট গাইড",
@@ -878,6 +880,10 @@ export async function getDbFreebieSettings(): Promise<DbFreebieSettings> {
             ...DEFAULT_FREEBIE_SETTINGS,
             ...data,
             is_popup_enabled: Boolean(data.is_popup_enabled),
+            is_mini_button_enabled:
+              typeof data.is_mini_button_enabled === "boolean"
+                ? data.is_mini_button_enabled
+                : true,
             scroll_trigger_percent: Number(data.scroll_trigger_percent) || 22,
           };
         }

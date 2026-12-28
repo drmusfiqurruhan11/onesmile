@@ -30,6 +30,7 @@ export async function PUT(req: NextRequest) {
     const d = parsed.data;
     const saved = await updateDbFreebieSettings({
       is_popup_enabled: d.is_popup_enabled,
+      is_mini_button_enabled: d.is_mini_button_enabled,
       scroll_trigger_percent: d.scroll_trigger_percent,
       popup_badge_en: sanitizeString(d.popup_badge_en),
       popup_badge_bn: sanitizeString(d.popup_badge_bn),
@@ -52,6 +53,16 @@ export async function PUT(req: NextRequest) {
     return NextResponse.json({ success: true, settings: saved });
   } catch (error) {
     console.error("Update freebie settings error:", error);
+    const msg = error instanceof Error ? error.message : "Failed to save settings.";
+    if (msg.includes("is_mini_button_enabled")) {
+      return NextResponse.json(
+        {
+          error:
+            "Please run supabase/migrations/20261228_free_guides_mini_btn.sql in Supabase SQL Editor to enable the mini gift button toggle.",
+        },
+        { status: 500 }
+      );
+    }
     return NextResponse.json({ error: "Failed to save settings." }, { status: 500 });
   }
 }

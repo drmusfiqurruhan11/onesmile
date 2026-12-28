@@ -286,6 +286,7 @@ CREATE TABLE IF NOT EXISTS freebie_leads (
 CREATE TABLE IF NOT EXISTS freebie_settings (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     is_popup_enabled BOOLEAN NOT NULL DEFAULT TRUE,
+    is_mini_button_enabled BOOLEAN NOT NULL DEFAULT TRUE,
     scroll_trigger_percent INTEGER NOT NULL DEFAULT 22 CHECK (scroll_trigger_percent >= 5 AND scroll_trigger_percent <= 90),
     popup_badge_en VARCHAR(60) NOT NULL DEFAULT 'Free Patient Gift',
     popup_badge_bn VARCHAR(80) NOT NULL DEFAULT 'ফ্রি পেশেন্ট গাইড',
